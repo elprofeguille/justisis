@@ -27,7 +27,32 @@ class JustIsisApp {
         let localData = localStorage.getItem('justisis_db');
         if (!localData) {
             const defaultDb = {
-                users: [{ id: "u_1", name: "Administrador Global", username: "admin", email: "admin@justisis.com", password: "superadmin", role: "Administrador" }],
+                users: [
+                    { id: "u_1", 
+                        name: "Administrador Global", 
+                        username: "admin", 
+                        email: "admin@justisis.com", 
+                        password: "superadmin", 
+                        role: "Administrador" 
+                    },
+
+                    { id: "u_2", 
+                        name: "Usuario Global", 
+                        username: "usuario", 
+                        email: "usuario@justisis.com", 
+                        password: "usuario", 
+                        role: "Abogado" 
+                    },
+
+                    { id: "u_3", 
+                        name: "Joseph", 
+                        username: "joseph", 
+                        email: "joseph@justisis.com", 
+                        password: "usuario", 
+                        role: "Abogado" 
+                    }
+
+                    ],
                 clients: [],
                 cases: [],
                 documents: [],
