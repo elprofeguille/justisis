@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JUSTISIS - Gestión Integral de Estudio Jurídico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <div id="login-container" class="login-wrapper">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fa-solid fa-scale-balanced logo-icon"></i>
+                <h1>JUSTISIS</h1>
+                <p>Gestión Jurídica Inteligente</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username"><i class="fa-solid fa-user"></i> Usuario</label>
+                    <input type="text" id="login-username" required placeholder="Ingrese su usuario">
+                </div>
+                <div class="form-group">
+                    <label for="login-password"><i class="fa-solid fa-lock"></i> Contraseña</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Iniciar Sesión</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="main-container" class="app-wrapper hidden">
+        
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <span>JUSTISIS</span>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-target="dashboard-section"><i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span></a>
+                <a href="#" class="menu-item" id="menu-users" data-target="users-section"><i class="fa-solid fa-users-gear"></i> <span>Usuarios</span></a>
+                <a href="#" class="menu-item" data-target="clients-section"><i class="fa-solid fa-user-tie"></i> <span>Clientes</span></a>
+                <a href="#" class="menu-item" data-target="cases-section"><i class="fa-solid fa-briefcase"></i> <span>Casos Legales</span></a>
+                <a href="#" class="menu-item" data-target="documents-section"><i class="fa-solid fa-file-invoice"></i> <span>Documentos</span></a>
+                <a href="#" class="menu-item" data-target="hearings-section"><i class="fa-solid fa-gavel"></i> <span>Audiencias</span></a>
+                <a href="#" class="menu-item" data-target="diligences-section"><i class="fa-solid fa-calendar-check"></i> <span>Diligencias</span></a>
+                <a href="#" class="menu-item" data-target="resolutions-section"><i class="fa-solid fa-scroll"></i> <span>Resoluciones</span></a>
+                <a href="#" class="menu-item" data-target="fees-section"><i class="fa-solid fa-money-bill-wave"></i> <span>Honorarios</span></a>
+                <a href="#" class="menu-item" data-target="backup-section"><i class="fa-solid fa-database"></i> <span>Respaldo de Datos</span></a>
+            </nav>
+        </aside>
+
+        <div class="main-content">
+            <header class="top-header">
+                <button id="toggle-sidebar" class="toggle-btn"><i class="fa-solid fa-bars"></i></button>
+                <div class="header-right">
+                    <div class="notification-bell" id="notification-trigger">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="badge" id="notification-count">0</span>
+                        <div class="notification-dropdown hidden" id="notification-dropdown">
+                            <h4>Alertas del Sistema</h4>
+                            <div class="notification-list" id="notification-list">
+                                </div>
+                        </div>
+                    </div>
+                    <div class="user-profile">
+                        <span id="user-display-name">Administrador</span>
+                        <span id="user-display-role" class="role-badge">Admin</span>
+                        <button id="btn-logout" class="btn-logout" title="Cerrar Sesión"><i class="fa-solid fa-right-from-bracket"></i></button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content-body">
+                
+                <section id="dashboard-section" class="app-section">
+                    <h2 class="section-title">Panel de Control General</h2>
+                    <div class="metrics-grid">
+                        <div class="metric-card"><div class="info"><h3>Clientes</h3><p id="stat-clients">0</p></div><i class="fa-solid fa-user-tie"></i></div>
+                        <div class="metric-card"><div class="info"><h3>Total Casos</h3><p id="stat-cases">0</p></div><i class="fa-solid fa-briefcase"></i></div>
+                        <div class="metric-card success"><div class="info"><h3>Casos Activos</h3><p id="stat-active-cases">0</p></div><i class="fa-solid fa-folder-open"></i></div>
+                        <div class="metric-card danger"><div class="info"><h3>Casos Archivados</h3><p id="stat-archived-cases">0</p></div><i class="fa-solid fa-box-archive"></i></div>
+                        <div class="metric-card"><div class="info"><h3>Audiencias</h3><p id="stat-hearings">0</p></div><i class="fa-solid fa-gavel"></i></div>
+                        <div class="metric-card"><div class="info"><h3>Documentos</h3><p id="stat-docs">0</p></div><i class="fa-solid fa-file-lines"></i></div>
+                        <div class="metric-card total-paid"><div class="info"><h3>Cobrado</h3><p id="stat-paid">S/. 0.00</p></div><i class="fa-solid fa-circle-check"></i></div>
+                        <div class="metric-card total-pending"><div class="info"><h3>Pendiente</h3><p id="stat-pending">S/. 0.00</p></div><i class="fa-solid fa-circle-exclamation"></i></div>
+                    </div>
+                    
+                    <div class="dashboard-charts">
+                        <div class="chart-container">
+                            <h3>Distribución Financiera de Honorarios</h3>
+                            <div class="custom-progress-summary">
+                                <div class="progress-label">Porcentaje Recaudado Total</div>
+                                <div class="progress-bar-container large">
+                                    <div id="dashboard-finance-progress" class="progress-bar" style="width: 0%">0%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="users-section" class="app-section hidden">
+                    <div class="section-header-actions">
+                        <h2>Gestión de Usuarios del Sistema</h2>
+                        <button class="btn btn-primary btn-add" data-module="user"><i class="fa-solid fa-plus"></i> Nuevo Usuario</button>
+                    </div>
+                    <div class="filter-bar">
+                        <input type="text" class="search-input" data-module="user" placeholder="Buscar usuario...">
+                        <select class="filter-select" data-filter="role" data-module="user">
+                            <option value="">Todos los roles</option>
+                            <option value="Administrador">Administrador</option>
+                            <option value="Asistente">Asistente</option>
+                            <option value="Abogado">Abogado</option>
+                        </select>
+                        <select class="sort-select" data-module="user">
+                            <option value="asc">A-Z (Ascendente)</option>
+                            <option value="desc">Z-A (Descendente)</option>
+                        </select>
+                    </div>
+                    <div id="user-cards-container" class="cards-list"></div>
+                </section>
+
+                <section id="clients-section" class="app-section hidden">
+                    <div class="section-header-actions">
+                        <h2>Gestión de Clientes</h2>
+                        <button class="btn btn-primary btn-add" data-module="client"><i class="fa-solid fa-plus"></i> Nuevo Cliente</button>
+                    </div>
+                    <div class="filter-bar">
+                        <input type="text" class="search-input" data-module="client" placeholder="Buscar por DNI, Nombre o Apellido...">
+                        <select class="filter-select" data-filter="gender" data-module="client">
+                            <option value="">Todos los géneros</option>
+                            <option value="Masculino">Masculino</option>
+                            <option value="Femenino">Femenino</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                        <select class="sort-select" data-module="client">
+                            <option value="asc">Nombre Ascendente</option>
+                            <option value="desc">Nombre Descendente</option>
+                        </select>
+                    </div>
+                    <div id="client-cards-container" class="cards-list"></div>
+                </section>
+
+                <section id="cases-section" class="app-section hidden">
+                    <div class="section-header-actions">
+                        <h2>Casos Legales</h2>
+                        <button class="btn btn-primary btn-add" data-module="case"><i class="fa-solid fa-plus"></i> Registrar Caso</button>
+                    </div>
+                    <div class="filter-bar">
+                        <input type="text" class="search-input" data-module="case" placeholder="Buscar caso...">
+                        <select class="filter-select" data-filter="stage" data-module="case">
+                            <option value="">Todas las etapas</option>
+                            <option value="Investigación">Investigación</option>
+                            <option value="Preparación">Preparación</option>
+                            <option value="Audiencia">Audiencia</option>
+                            <option value="Resolución">Resolución</option>
+                            <option value="Archivado">Archivado</option>
+                        </select>
+                        <select class="sort-select" data-module="case">
+                            <option value="asc">Costo: Menor a Mayor</option>
+                            <option value="desc">Costo: Mayor a Menor</option>
+                        </select>
+                    </div>
+                    <div id="case-cards-container" class="cards-list"></div>
+                </section>
+
+                <section id="documents-section" class="app-section hidden">
+                    <div class="section-header-actions">
+                        <h2>Documentación Legal</h2>
+                        <button class="btn btn-primary btn-add" data-module="document"><i class="fa-solid fa-plus"></i> Añadir Documento</button>
+                    </div>
+                    <div class="filter-bar">
+                        <input type="text" class="search-input" data-module="document" placeholder="Buscar documento...">
+                        <select class="filter-select" data-filter="stage" data-module="document">
+                            <option value="">Todas las etapas</option>
+                            <option value="Investigación">Investigación</option>
+                            <option value="Preparación">Preparación</option>
+                            <option value="Audiencia">Audiencia</option>
+                            <option value="Resolución">Resolución</option>
+                            <option value="Archivado">Archivado</option>
+                        </select>
+                        <select class="sort-select" data-module="document">
+                            <option value="asc">Fecha Ascendente</option>
+                            <option value="desc">Fecha Descendente</option>
+                        </select>
+                    </div>
+                    <div id="document-cards-container" class="cards-list"></div>
+                </section>
+
+                <section id="hearings-section" class="app-section hidden">
+                    <div class="section-header-actions">
+                        <h2>Calendario de Audiencias</h2>
+                        <button class="btn btn-primary btn-add" data-module="hearing"><i class="fa-solid fa-plus"></i> Programar Audiencia</button>
+                    </div>
+                    <div class="filter-bar">
+                        <input type="text" class="search-input" data-module="hearing" placeholder="Buscar audiencia...">
+                        <select class="sort-select" data-module="hearing">
+                            <option value="asc">Próximas primero</option>
+                            <option value="desc">Antiguas primero</option>
+                        </select>
+                    </div>
+                    <div id="hearing-cards-container" class="cards-list"></div>
+                </section>
+
+                <section id="diligences-section" class="app-section hidden">
+                    <div class="section-header-actions">
+                        <h2>Diligencias Programadas</h2>
+                        <button class="btn btn-primary btn-add" data-module="diligence"><i class="fa-solid fa-plus"></i> Agregar Diligencia</button>
+                    </div>
+                    <div class="filter-bar">
+                        <input type="text" class="search-input" data-module="diligence" placeholder="Buscar diligencia...">
+                        <select class="sort-select" data-module="diligence">
+                            <option value="asc">Fecha Ascendente</option>
+                            <option value="desc">Fecha Descendente</option>
+                        </select>
+                    </div>
+                    <div id="diligence-cards-container" class="cards-list"></div>
+                </section>
+
+                <section id="resolutions-section" class="app-section hidden">
+                    <div class="section-header-actions">
+                        <h2>Historial de Resoluciones</h2>
+                        <button class="btn btn-primary btn-add" data-module="resolution"><i class="fa-solid fa-plus"></i> Registrar Resolución</button>
+                    </div>
+                    <div class="filter-bar">
+                        <input type="text" class="search-input" data-module="resolution" placeholder="Buscar resolución...">
+                        <select class="sort-select" data-module="resolution">
+                            <option value="asc">Fecha Ascendente</option>
+                            <option value="desc">Fecha Descendente</option>
+                        </select>
+                    </div>
+                    <div id="resolution-cards-container" class="cards-list"></div>
+                </section>
+
+                <section id="fees-section" class="app-section hidden">
+                    <div class="section-header-actions">
+                        <h2>Control de Honorarios y Transacciones</h2>
+                        <button class="btn btn-primary btn-add" data-module="fee"><i class="fa-solid fa-plus"></i> Registrar Pago</button>
+                    </div>
+                    <div class="filter-bar">
+                        <input type="text" class="search-input" data-module="fee" placeholder="Buscar por concepto...">
+                        <select class="filter-select" data-filter="type" data-module="fee">
+                            <option value="">Todos los métodos</option>
+                            <option value="Efectivo">Efectivo</option>
+                            <option value="Transferencia">Transferencia</option>
+                            <option value="Depósito">Depósito</option>
+                            <option value="Yape">Yape</option>
+                            <option value="Plin">Plin</option>
+                        </select>
+                        <select class="sort-select" data-module="fee">
+                            <option value="desc">Monto Mayor</option>
+                            <option value="asc">Monto Menor</option>
+                        </select>
+                    </div>
+                    <div id="fee-cards-container" class="cards-list"></div>
+                </section>
+
+                <section id="backup-section" class="app-section hidden">
+                    <h2>Configuración y Respaldo del Sistema</h2>
+                    <p class="section-desc">Administra copias de seguridad de toda la base de datos local de la firma en archivos JSON estructurados.</p>
+                    <div class="backup-actions">
+                        <div class="card-backup">
+                            <i class="fa-solid fa-file-export icon-backup"></i>
+                            <h3>Exportar Datos</h3>
+                            <p>Descarga un archivo con toda la información de usuarios, casos, clientes y finanzas actuales.</p>
+                            <button id="btn-export" class="btn btn-primary"><i class="fa-solid fa-download"></i> Descargar JSON</button>
+                        </div>
+                        <div class="card-backup">
+                            <i class="fa-solid fa-file-import icon-backup"></i>
+                            <h3>Importar Datos</h3>
+                            <p>Sube y restaura la configuración completa del sistema desde un archivo de respaldo previo.</p>
+                            <input type="file" id="import-file" accept=".json" style="display:none">
+                            <button id="btn-import-trigger" class="btn btn-secondary"><i class="fa-solid fa-upload"></i> Seleccionar Archivo</button>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <div id="crud-modal" class="modal-wrapper hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Formulario Informativo</h3>
+                <button id="close-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="modal-form">
+                    <div id="dynamic-form-fields"></div>
+                    <div class="modal-footer">
+                        <button type="button" id="btn-cancel-modal" class="btn btn-secondary">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar Registro</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="detail-modal" class="modal-wrapper hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="detail-modal-title">Detalle de Registro</h3>
+                <button id="close-detail-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body" id="detail-modal-body">
+                </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
